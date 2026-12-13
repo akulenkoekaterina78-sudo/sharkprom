@@ -1,0 +1,170 @@
+/* SharkProm. Стилі сайту. Виконала: Акуленко КМ */
+
+/* ---------- Початкові налаштування ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-text);
+    line-height: var(--line-height-body);
+}
+
+/* ---------- Контейнер: вміст не ширший за 1200 px ---------- */
+.page-main {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--space-2);
+}
+
+.page-main > section {
+    padding: var(--space-4) 0;
+}
+
+/* Шапка й підвал мають тло на всю ширину, а вміст вирівнюється за контейнером */
+.site-header,
+.site-footer {
+    --edge: max(var(--space-2), calc((100% - var(--container)) / 2 + var(--space-2)));
+}
+
+/* ---------- Шапка: Flexbox, на телефоні меню під логотипом ---------- */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    background: var(--color-white);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding: var(--space-2) var(--edge);
+}
+
+.logo {
+    color: var(--color-text);
+    font-family: var(--font-title);
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.main-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+}
+
+.main-nav-link {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-button);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.main-nav-link:hover {
+    background: var(--color-surface);
+    color: var(--color-accent);
+}
+
+/* ---------- Банер ---------- */
+.page-main > .hero {
+    padding: var(--space-6) 0;
+}
+
+.hero-eyebrow {
+    margin-bottom: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--fs-small);
+    letter-spacing: var(--letter-spacing-eyebrow);
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin-bottom: var(--space-2);
+    font-family: var(--font-title);
+    font-size: var(--fs-h1-small);
+    line-height: var(--line-height-title);
+}
+
+.hero-text {
+    max-width: var(--text-width);
+    margin-bottom: var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--fs-lead);
+}
+
+/* ---------- Кнопка ---------- */
+.button {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: none;
+    border-radius: var(--radius-button);
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--fs-text);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.button:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(var(--lift));
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+/* ---------- Стани фокуса (вибір з клавіатури) ---------- */
+.logo:focus,
+.main-nav-link:focus,
+.button:focus,
+.footer-link:focus {
+    outline: var(--focus-width) solid var(--color-link);
+    outline-offset: var(--focus-offset);
+}
+
+/* ---------- Поява банера ---------- */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(var(--appear-shift));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-eyebrow {
+    animation: fade-up var(--appear-time) ease-out both;
+}
+
+.hero-title {
+    animation: fade-up var(--appear-time) ease-out var(--appear-delay) both;
+}
+
+.hero-text {
+    animation: fade-up var(--appear-time) ease-out calc(var(--appear-delay) * 2) both;
+}
+
+/* Для кнопки backwards, щоб після анімації працював підйом при наведенні */
+.hero-button {
+    animation: fade-up var(--appear-time) ease-out calc(var(--appear-delay) * 3) backwards;
+}
+
+/* ---------- Побажання користувача: без анімацій ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
