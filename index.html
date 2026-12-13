@@ -67,6 +67,72 @@
                 </article>
             </div>
         </section>
+
+        <section class="delivery" id="delivery">
+            <h2 class="section-title">Умови доставки</h2>
+
+            <table class="delivery-table">
+                <caption>Способи та вартість отримання замовлення</caption>
+                <thead>
+                    <tr>
+                        <th>Спосіб</th>
+                        <th>Термін</th>
+                        <th>Вартість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Нова пошта, відділення</td>
+                        <td>1–2 дні</td>
+                        <td>від 70 грн</td>
+                    </tr>
+                    <tr>
+                        <td>Кур'єр по місту</td>
+                        <td>1 день</td>
+                        <td>120 грн</td>
+                    </tr>
+                    <tr>
+                        <td>Самовивіз з магазину</td>
+                        <td>у день замовлення</td>
+                        <td>безкоштовно</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="order" id="order">
+            <h2 class="section-title">Замовлення</h2>
+
+            <form class="order-form" action="#" method="post">
+                <p>
+                    <label for="name">Ваше ім'я</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Марія" required>
+                </p>
+
+                <p>
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="+380 50 123 45 67" required>
+                </p>
+
+                <p>
+                    <label for="delivery-type">Спосіб отримання</label>
+                    <select id="delivery-type" name="delivery-type">
+                        <option>Нова пошта</option>
+                        <option>Кур'єр по місту</option>
+                        <option>Самовивіз</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="comment">Коментар до замовлення</label>
+                    <textarea id="comment" name="comment" rows="4" cols="40"></textarea>
+                </p>
+
+                <button class="button" type="submit">Оформити замовлення</button>
+            </form>
+        </section>
     </main>
 
     <footer class="site-footer" id="contacts">
