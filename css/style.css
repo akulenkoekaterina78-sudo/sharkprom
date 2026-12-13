@@ -68,7 +68,7 @@ body {
 
 .main-nav-link:hover {
     background: var(--color-surface);
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
 }
 
 /* ---------- Банер ---------- */
