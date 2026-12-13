@@ -123,6 +123,82 @@ body {
     transform: translateY(0);
 }
 
+/* ---------- Каталог: Grid, базово одна колонка ---------- */
+.section-title {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-title);
+    font-size: var(--fs-h2-small);
+    line-height: var(--line-height-title);
+}
+
+.card-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+}
+
+/* Картка: Flexbox у колонку, ціна притиснута донизу */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+}
+
+.card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-1);
+    border-radius: var(--radius-card);
+}
+
+.card-title {
+    font-family: var(--font-title);
+    font-size: var(--fs-h3);
+    line-height: var(--line-height-title);
+}
+
+.card-text {
+    color: var(--color-muted);
+}
+
+.card-price {
+    margin-top: auto;
+    color: var(--color-accent);
+    font-size: var(--fs-lead);
+    font-weight: 600;
+}
+
+/* Поля форми не вилазять за межі екрана */
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* ---------- Підвал: базово одна колонка ---------- */
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--edge);
+    background: var(--color-text);
+    color: var(--color-surface);
+}
+
+.footer-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
 /* ---------- Стани фокуса (вибір з клавіатури) ---------- */
 .logo:focus,
 .main-nav-link:focus,
@@ -159,6 +235,60 @@ body {
 /* Для кнопки backwards, щоб після анімації працював підйом при наведенні */
 .hero-button {
     animation: fade-up var(--appear-time) ease-out calc(var(--appear-delay) * 3) backwards;
+}
+
+/* ---------- Планшет: від 768 px ---------- */
+@media (min-width: 768px) {
+    .page-main {
+        padding: 0 var(--space-4);
+    }
+
+    .site-header,
+    .site-footer {
+        --edge: max(var(--space-4), calc((100% - var(--container)) / 2 + var(--space-4)));
+    }
+
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .main-nav-list {
+        gap: var(--space-2);
+    }
+
+    .page-main > section {
+        padding: var(--space-6) 0;
+    }
+
+    .page-main > .hero {
+        padding: var(--space-8) 0;
+    }
+
+    .hero-title {
+        font-size: var(--fs-h1);
+    }
+
+    .section-title {
+        font-size: var(--fs-h2);
+    }
+
+    .card-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-footer {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+    }
+}
+
+/* ---------- Монітор: від 1200 px ---------- */
+@media (min-width: 1200px) {
+    .card-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* ---------- Побажання користувача: без анімацій ---------- */
