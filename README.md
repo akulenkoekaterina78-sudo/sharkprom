@@ -3,7 +3,7 @@
 Інтернет-магазин акваріумних рибок: каталог із картками товарів, умови доставки та форма замовлення.
 Сайт створено під час лабораторних робіт з курсу «Веб-технології та веб-дизайн» і доведено до публікації в інтернеті.
 
-**Сайт:** https://YOUR-USERNAME.github.io/sharkprom/
+**Сайт:** https://akulenkoekaterina78-sudo.github.io/sharkprom/
 
 ## Технології
 
@@ -41,7 +41,7 @@ sharkprom/
 Або через Git:
 
 ```
-git clone https://github.com/YOUR-USERNAME/sharkprom.git
+git clone https://github.com/akulenkoekaterina78-sudo/sharkprom.git
 ```
 
 ## Автор
